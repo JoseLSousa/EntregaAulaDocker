@@ -91,6 +91,7 @@ docker-compose up --build -d
 docker ps
 ```
 <br>
+
 ![Print do docker ps](prints/docker-ps.png)
 
 # Para parar e remover os containers
