@@ -1,0 +1,20 @@
+services:
+  mysql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mysql_container
+    # Mapeamento de portas
+    ports:
+      - "3306:3306"
+    # Variáveis de ambiente para configuração do MySQL
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: mydatabase
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: mypassword
+    # Volume para persistência dos dados
+    volumes:
+      - ./data:/var/lib/mysql
+    command: >
+      mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
